@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Modality } from "@google/genai";
 import { env } from "../config/env.js";
 
 const ai = new GoogleGenAI({
@@ -15,7 +15,7 @@ export async function createVoiceSession(userName: string) {
       liveConnectConstraints: {
         model,
         config: {
-          responseModalities: ["AUDIO"],
+          responseModalities: [Modality.AUDIO],
           systemInstruction: `
 You are NOVA, a personal autonomous voice assistant.
 You are speaking with ${userName}.
